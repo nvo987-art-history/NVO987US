@@ -1,7 +1,7 @@
 /* ==========================================================
    NVO987 — CURRICULUM VITÆ
-   PREMIUM BURGUNDY & GOLD DESIGN
-   Desktop / Tablet / Mobile
+   PREMIUM BURGUNDY & GOLD
+   RESPONSIVE DESIGN
 ========================================================== */
 
 :root {
@@ -75,8 +75,8 @@ img {
 
 .mono-label {
     font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: .22em;
+    font-size: 11px;
+    letter-spacing: .2em;
     text-transform: uppercase;
     color: var(--gold);
 }
@@ -90,7 +90,7 @@ img {
     top: 0;
     z-index: 1000;
     width: 100%;
-    background: rgba(27,11,18,.94);
+    background: rgba(27,11,18,.96);
     border-bottom: 1px solid var(--line);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
@@ -107,7 +107,7 @@ img {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 35px;
+    gap: 30px;
 }
 
 .brand-name {
@@ -126,17 +126,18 @@ img {
     align-items: center;
     justify-content: flex-end;
     flex-wrap: wrap;
-    gap: clamp(18px, 3vw, 42px);
+    gap: 14px 28px;
 }
 
 .main-nav a {
     position: relative;
     padding: 8px 0;
     font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: .09em;
+    font-size: 12px;
+    letter-spacing: .075em;
     text-transform: uppercase;
     color: var(--muted);
+    white-space: nowrap;
     transition: color var(--transition);
 }
 
@@ -348,26 +349,20 @@ img {
         radial-gradient(ellipse at 85% 30%,rgba(105,45,62,.13),transparent 50%);
 }
 
+/* A 01 jelzés és az üres oszlop eltávolítása */
+
 .layer-intro {
-    display: grid;
-    grid-template-columns: 100px minmax(0,1fr);
-    gap: 45px;
+    display: block;
     max-width: 1050px;
     margin-inline: auto;
 }
 
+.layer-intro > div:first-child {
+    display: none !important;
+}
+
 .layer-index {
-    position: sticky;
-    top: 125px;
-    width: 54px;
-    height: 54px;
-    display: grid;
-    place-items: center;
-    border: 1px solid var(--gold-dark);
-    border-radius: 50%;
-    color: var(--gold);
-    font-family: var(--mono);
-    font-size: 13px;
+    display: none !important;
 }
 
 .layer-name {
@@ -386,7 +381,7 @@ img {
     gap: 16px;
     margin: 32px 0 40px;
     font-family: var(--mono);
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: .2em;
     color: var(--gold);
 }
@@ -402,7 +397,7 @@ img {
     max-width: 850px;
     margin-bottom: 48px;
     font-family: var(--sans);
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 400;
     line-height: 2.05;
     letter-spacing: .005em;
@@ -411,19 +406,22 @@ img {
 }
 
 /* ==========================================================
-   BODY IMAGE
+   BODY IMAGE — FULL IMAGE VISIBLE
 ========================================================== */
 
 .body-image {
+    display: block;
     width: 100%;
-    max-height: 580px;
-    aspect-ratio: 16 / 9;
+    height: auto;
+    max-width: 100%;
+    max-height: none;
+    aspect-ratio: auto;
     margin: 55px 0 65px;
-    object-fit: cover;
-    object-position: center 35%;
-    background: var(--panel);
+    object-fit: contain;
+    object-position: center;
+    background: transparent;
     border: 1px solid var(--line);
-    filter: saturate(.8) contrast(1.05);
+    filter: saturate(.9) contrast(1.03);
     transition: filter .7s ease, border-color .7s ease;
 }
 
@@ -454,7 +452,7 @@ img {
     border: 1px solid var(--line);
     color: var(--text);
     font-family: var(--sans);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 500;
     letter-spacing: .035em;
     transition:
@@ -493,17 +491,12 @@ img {
    SCROLL REVEAL
 ========================================================== */
 
-.reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition:
-        opacity .85s ease,
-        transform .85s cubic-bezier(.22,1,.36,1);
-}
+/* JS nélkül is látható marad a tartalom */
 
-.reveal.visible {
+.reveal {
     opacity: 1;
-    transform: translateY(0);
+    visibility: visible;
+    transform: none;
 }
 
 /* ==========================================================
@@ -566,7 +559,7 @@ img {
 .footer-heading {
     margin-bottom: 18px;
     font-family: var(--mono);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 400;
     letter-spacing: .17em;
     text-transform: uppercase;
@@ -593,7 +586,7 @@ img {
     padding-top: 25px;
     border-top: 1px solid var(--line);
     font-family: var(--mono);
-    font-size: 9px;
+    font-size: 10px;
     letter-spacing: .1em;
     text-transform: uppercase;
     color: var(--muted);
@@ -692,15 +685,15 @@ img {
     }
 
     .brand-name {
-        font-size: 24px;
+        font-size: 25px;
     }
 
     .main-nav {
-        gap: 15px 20px;
+        gap: 12px 18px;
     }
 
     .main-nav a {
-        font-size: 9px;
+        font-size: 11px;
     }
 
     .banner,
@@ -726,17 +719,12 @@ img {
         padding: 85px 0 100px;
     }
 
-    .layer-intro {
-        grid-template-columns: 65px minmax(0,1fr);
-        gap: 25px;
-    }
-
     .layer-name {
         font-size: clamp(62px,10vw,88px);
     }
 
     .layer-description {
-        font-size: 14px;
+        font-size: 15px;
         line-height: 1.95;
     }
 
@@ -746,7 +734,7 @@ img {
 
     .banner-action {
         padding: 15px;
-        font-size: 11px;
+        font-size: 12px;
     }
 }
 
@@ -776,19 +764,19 @@ img {
     }
 
     .brand-name {
-        font-size: 24px;
+        font-size: 25px;
         gap: 7px;
     }
 
     .main-nav {
         width: 100%;
         justify-content: flex-start;
-        gap: 8px 18px;
+        gap: 10px 16px;
     }
 
     .main-nav a {
-        font-size: 8px;
-        letter-spacing: .045em;
+        font-size: 10px;
+        letter-spacing: .055em;
     }
 
     .banner {
@@ -805,7 +793,7 @@ img {
     }
 
     .banner-kicker {
-        font-size: 9px;
+        font-size: 10px;
         margin-bottom: 23px;
     }
 
@@ -875,12 +863,9 @@ img {
         display: block;
     }
 
+    .layer-intro > div:first-child,
     .layer-index {
-        position: static;
-        width: 43px;
-        height: 43px;
-        margin-bottom: 35px;
-        font-size: 11px;
+        display: none !important;
     }
 
     .layer-name {
@@ -889,19 +874,24 @@ img {
 
     .layer-domain {
         margin: 25px 0 30px;
-        font-size: 9px;
+        font-size: 10px;
     }
 
     .layer-description {
-        font-size: 13px;
+        font-size: 14px;
         line-height: 1.9;
         margin-bottom: 30px;
     }
 
+    /* A teljes kép látható marad, nincs levágás */
+
     .body-image {
-        aspect-ratio: 4 / 3;
-        max-height: 420px;
+        width: 100%;
+        height: auto;
+        max-height: none;
+        aspect-ratio: auto;
         margin: 35px 0 40px;
+        object-fit: contain;
         object-position: center;
     }
 
@@ -912,9 +902,9 @@ img {
     }
 
     .banner-action {
-        min-height: 58px;
+        min-height: 60px;
         padding: 14px 17px;
-        font-size: 11px;
+        font-size: 12px;
     }
 
     .site-footer {
@@ -939,7 +929,7 @@ img {
         flex-direction: column;
         align-items: flex-start;
         gap: 15px;
-        font-size: 8px;
+        font-size: 9px;
         line-height: 1.8;
     }
 
@@ -962,11 +952,11 @@ img {
     }
 
     .main-nav {
-        gap: 8px 12px;
+        gap: 9px 12px;
     }
 
     .main-nav a {
-        font-size: 7px;
+        font-size: 9px;
     }
 
     .layer-name {
@@ -974,7 +964,7 @@ img {
     }
 
     .layer-description {
-        font-size: 12px;
+        font-size: 13px;
     }
 
     .footer-name {
@@ -998,8 +988,9 @@ img {
     }
 
     .reveal {
-        opacity: 1;
-        transform: none;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
     }
 
     .cursor-accent {
