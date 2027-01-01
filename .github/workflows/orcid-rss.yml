@@ -21,7 +21,106 @@ jobs:
             -o /tmp/orcid-activities.json
 
       - name: Generate orcid.xml
-        run: python3 scripts/build_orcid_rss.py
+        run: |
+          python3 - <<'EOF'
+          import hashlib
+          import html
+          import json
+          import sys
+          from datetime import datetime, timezone
+          from email.utils import formatdate
+
+          ORCID_ID = "0009-0007-4628-1871"
+          PROFILE_URL = f"https://orcid.org/{ORCID_ID}"
+          FEED_URL = "https://nvo987.us/orcid.xml"
+
+          with open("/tmp/orcid-activities.json", "r", encoding="utf-8") as f:
+              data = json.load(f)
+
+          activities = data.get("activities-summary") or {}
+          items = []
+
+          def add_item(kind, title, link, year, put_code):
+              guid_raw = f"{kind}:{put_code}:{title}:{year}"
+              guid = hashlib.sha1(guid_raw.encode("utf-8")).hexdigest()[:16]
+              desc = f"{kind}" + (f" ({year})" if year else "")
+              items.append(
+                  "    <item>\n"
+                  f"      <title>{html.escape(f'[{kind}] {title}')}</title>\n"
+                  f"      <link>{html.escape(link)}</link>\n"
+                  f'      <guid isPermaLink="false">orcid-{ORCID_ID}-{guid}</guid>\n'
+                  f"      <description>{html.escape(desc)}</description>\n"
+                  "    </item>"
+              )
+
+          # Works
+          for g in (activities.get("works") or {}).get("group") or []:
+              s = (g.get("work-summary") or [None])[0]
+              if not s:
+                  continue
+              title = (((s.get("title") or {}).get("title") or {}).get("value")) or "Untitled work"
+              year = ((s.get("publication-date") or {}).get("year") or {}).get("value")
+              code = s.get("put-code", "")
+              add_item("Work", title, f"{PROFILE_URL}#work-{code}", year, code)
+
+          # Employments, Educations, Qualifications, Invited positions, Distinctions, Memberships, Services
+          aff_sections = [
+              ("employment-summary", "Employment"),
+              ("education-summary", "Education"),
+              ("qualification-summary", "Qualification"),
+              ("invited-position-summary", "Invited position"),
+              ("distinction-summary", "Distinction"),
+              ("membership-summary", "Membership"),
+              ("service-summary", "Service"),
+          ]
+          for key, label in aff_sections:
+              for group in (activities.get(key.replace("-summary", "s")) or {}).get("affiliation-group") or []:
+                  for s in (group.get("summaries") or []):
+                      obj = s.get(key) or {}
+                      org = ((obj.get("organization") or {}).get("name")) or label
+                      role = obj.get("role-title") or ""
+                      title = f"{role} — {org}" if role else org
+                      year = ((obj.get("start-date") or {}).get("year") or {}).get("value")
+                      code = obj.get("put-code", "")
+                      add_item(label, title, PROFILE_URL, year, code)
+
+          # Funding
+          for g in (activities.get("fundings") or {}).get("group") or []:
+              s = ((g.get("funding-summary") or [None])[0]) or {}
+              title = (((s.get("title") or {}).get("title") or {}).get("value")) or "Funding"
+              year = ((s.get("start-date") or {}).get("year") or {}).get("value")
+              code = s.get("put-code", "")
+              add_item("Funding", title, PROFILE_URL, year, code)
+
+          # Peer reviews
+          for g in (activities.get("peer-reviews") or {}).get("group") or []:
+              s = (((g.get("peer-review-group") or [None])[0] or {}).get("peer-review-summary") or [None])[0] or {}
+              code = s.get("put-code", "")
+              add_item("Peer review", "Peer review activity", PROFILE_URL, None, code)
+
+          if not items:
+              print("No public ORCID activities found; skipping orcid.xml write.")
+              sys.exit(0)
+
+          now_rfc2822 = formatdate(datetime.now(timezone.utc).timestamp(), usegmt=True)
+          rss = (
+              '<?xml version="1.0" encoding="UTF-8"?>\n'
+              '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
+              "  <channel>\n"
+              f"    <title>ORCID Activities — {ORCID_ID}</title>\n"
+              f"    <link>{PROFILE_URL}</link>\n"
+              "    <description>Public ORCID activities feed</description>\n"
+              "    <language>en</language>\n"
+              f"    <lastBuildDate>{now_rfc2822}</lastBuildDate>\n"
+              f'    <atom:link href="{FEED_URL}" rel="self" type="application/rss+xml" />\n'
+              + "\n".join(items[:50])
+              + "\n  </channel>\n"
+              "</rss>\n"
+          )
+
+          with open("orcid.xml", "w", encoding="utf-8") as f:
+              f.write(rss)
+          EOF
 
       - name: Commit if orcid.xml changed
         run: |
