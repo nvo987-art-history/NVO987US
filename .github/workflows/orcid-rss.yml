@@ -14,16 +14,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fetch ORCID and build orcid.xml
+      - name: Fetch ORCID works and build orcid.xml
         run: |
           ORCID_ID="0009-0007-4628-1871"
-          curl -i -s -H "Accept: application/vnd.orcid+json" \
-            "https://pub.orcid.org/v3.0/${ORCID_ID}/activities" \
-            | head -n 40
-
           curl -sfL -H "Accept: application/vnd.orcid+json" \
-            "https://pub.orcid.org/v3.0/${ORCID_ID}/activities" \
-            -o /tmp/orcid-activities.json
+            "https://pub.orcid.org/v3.0/${ORCID_ID}/works" \
+            -o /tmp/orcid-works.json
 
           python3 - <<'EOF'
           import hashlib
@@ -36,81 +32,34 @@ jobs:
           PROFILE_URL = f"https://orcid.org/{ORCID_ID}"
           FEED_URL = "https://nvo987.us/orcid.xml"
 
-          with open("/tmp/orcid-activities.json", "r", encoding="utf-8") as f:
+          with open("/tmp/orcid-works.json", "r", encoding="utf-8") as f:
               data = json.load(f)
 
-          print("TOP_KEYS:", list(data.keys()) if isinstance(data, dict) else type(data).__name__)
-          summary = data.get("activities-summary") or data
-          if isinstance(summary, dict):
-              print("SUMMARY_KEYS:", list(summary.keys()))
-
+          groups = data.get("group") or []
           items = []
 
-          def add_item(kind, title, link, year, code):
-              guid = hashlib.sha1(f"{kind}|{code}|{title}|{year}".encode("utf-8")).hexdigest()[:16]
-              desc = f"{kind}" + (f" ({year})" if year else "")
+          for g in groups:
+              summaries = g.get("work-summary") or []
+              if not summaries or not isinstance(summaries[0], dict):
+                  continue
+              s = summaries[0]
+              title = (
+                  ((s.get("title") or {}).get("title") or {}).get("value")
+                  or "Untitled work"
+              )
+              year = ((s.get("publication-date") or {}).get("year") or {}).get("value")
+              code = s.get("put-code", "")
+              link = f"{PROFILE_URL}#work-{code}" if code else PROFILE_URL
+              guid = hashlib.sha1(f"work|{code}|{title}|{year}".encode("utf-8")).hexdigest()[:16]
+              desc = "Work" + (f" ({year})" if year else "")
               items.append(
                   "    <item>\n"
-                  f"      <title>{html.escape(f'[{kind}] {title}')}</title>\n"
+                  f"      <title>{html.escape(str(title))}</title>\n"
                   f"      <link>{html.escape(link)}</link>\n"
                   f'      <guid isPermaLink="false">orcid-{ORCID_ID}-{guid}</guid>\n'
                   f"      <description>{html.escape(desc)}</description>\n"
                   "    </item>"
               )
-
-          def walk_nodes(node):
-              if isinstance(node, dict):
-                  if "work-summary" in node and isinstance(node["work-summary"], list):
-                      for s in node["work-summary"]:
-                          if not isinstance(s, dict):
-                              continue
-                          title = (
-                              ((s.get("title") or {}).get("title") or {}).get("value")
-                              or s.get("title")
-                              or "Untitled work"
-                          )
-                          year = ((s.get("publication-date") or {}).get("year") or {}).get("value")
-                          code = s.get("put-code", "")
-                          add_item("Work", str(title), f"{PROFILE_URL}#work-{code}", year, code)
-                  for key, label in [
-                      ("employment-summary", "Employment"),
-                      ("education-summary", "Education"),
-                      ("qualification-summary", "Qualification"),
-                      ("invited-position-summary", "Invited position"),
-                      ("distinction-summary", "Distinction"),
-                      ("membership-summary", "Membership"),
-                      ("service-summary", "Service"),
-                  ]:
-                      if key in node and isinstance(node[key], dict):
-                          obj = node[key]
-                          org = ((obj.get("organization") or {}).get("name")) or label
-                          role = obj.get("role-title") or ""
-                          title = f"{role} — {org}" if role else org
-                          year = ((obj.get("start-date") or {}).get("year") or {}).get("value")
-                          code = obj.get("put-code", "")
-                          add_item(label, title, PROFILE_URL, year, code)
-                  if "funding-summary" in node and isinstance(node["funding-summary"], list):
-                      for s in node["funding-summary"]:
-                          if not isinstance(s, dict):
-                              continue
-                          title = (((s.get("title") or {}).get("title") or {}).get("value")) or "Funding"
-                          year = ((s.get("start-date") or {}).get("year") or {}).get("value")
-                          code = s.get("put-code", "")
-                          add_item("Funding", title, PROFILE_URL, year, code)
-                  if "peer-review-summary" in node and isinstance(node["peer-review-summary"], list):
-                      for s in node["peer-review-summary"]:
-                          if not isinstance(s, dict):
-                              continue
-                          code = s.get("put-code", "")
-                          add_item("Peer review", "Peer review activity", PROFILE_URL, None, code)
-                  for v in node.values():
-                      walk_nodes(v)
-              elif isinstance(node, list):
-                  for v in node:
-                      walk_nodes(v)
-
-          walk_nodes(summary)
-          print("ITEMS_FOUND:", len(items))
 
           now_rfc2822 = formatdate(datetime.now(timezone.utc).timestamp(), usegmt=True)
           body = "\n".join(items[:50]) if items else ""
@@ -118,9 +67,9 @@ jobs:
               '<?xml version="1.0" encoding="UTF-8"?>\n'
               '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
               "  <channel>\n"
-              f"    <title>ORCID Activities — {ORCID_ID}</title>\n"
+              f"    <title>ORCID Works — {ORCID_ID}</title>\n"
               f"    <link>{PROFILE_URL}</link>\n"
-              "    <description>Public ORCID activities feed</description>\n"
+              "    <description>Public ORCID works feed</description>\n"
               "    <language>en</language>\n"
               f"    <lastBuildDate>{now_rfc2822}</lastBuildDate>\n"
               f'    <atom:link href="{FEED_URL}" rel="self" type="application/rss+xml" />\n'
