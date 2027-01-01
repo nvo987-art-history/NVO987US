@@ -1,0 +1,182 @@
+{
+  "version": "1.0.0",
+  "site": "https://nvo987.us/",
+  "title": "NVO987 | Individual Layer | Nicholas Van-Orton",
+  "description": "Open decentralized web infrastructure connecting identity, research, archives, publishing, media, data, cryptography and persistent digital identifiers.",
+  "entities": [
+    {
+      "@id": "https://nvo987.us/about.html#profilepage",
+      "@type": "ProfilePage",
+      "url": "https://nvo987.us/about.html",
+      "mainEntity": {
+        "@id": "https://nvo987.us/#person"
+      }
+    },
+    {
+      "@id": "https://nvo987.us/#person",
+      "@type": "Person",
+      "name": "Nicholas Van-Orton",
+      "url": "https://nvo987.us",
+      "email": "nvo@nvo987.us",
+      "did": "did:web:identity.nvo987.us",
+      "identifier": [
+        {
+          "propertyID": "ORCID",
+          "value": "https://orcid.org/0009-0007-4628-1871"
+        },
+        {
+          "propertyID": "ISNI",
+          "value": "0000000529640885"
+        }
+      ]
+    },
+    {
+      "@id": "https://nvo987.fr/#organization",
+      "@type": "Organization",
+      "name": "NVO987 – Culture Visuelle Moderne et Contemporaine",
+      "url": "https://nvo987.fr",
+      "email": "contact@nvo987.fr",
+      "telephone": "+36702674440",
+      "identifier": [
+        {
+          "propertyID": "ISNI",
+          "value": "0000000530813464"
+        },
+        {
+          "propertyID": "SIREN",
+          "value": "102148160"
+        },
+        {
+          "propertyID": "SIRET",
+          "value": "10214816000017"
+        }
+      ]
+    },
+    {
+      "@id": "https://delaunaybook.eu/#organization",
+      "@type": "Organization",
+      "name": "Delaunay Book – Independent Publisher",
+      "url": "https://delaunaybook.eu/",
+      "email": "contact@delaunaybook.eu",
+      "telephone": "+36702674440"
+    },
+    {
+      "@id": "https://nexarium.us/#organization",
+      "@type": "Organization",
+      "name": "NEXARIUM – Open Decentralized Web Infrastructure",
+      "url": "https://nexarium.us",
+      "email": "contact@nexarium.us",
+      "telephone": "+36702674440"
+    },
+    {
+      "@id": "https://books.nvo987.us/#bookstore",
+      "@type": "BookStore",
+      "name": "NVO987 - Bookstore",
+      "url": "https://books.nvo987.us/",
+      "telephone": "+36702674440"
+    },
+    {
+      "@id": "https://startup-layer.nvo987.us/#organization",
+      "@type": "Organization",
+      "name": "NEXARIUM - Startup",
+      "url": "https://startup-layer.nvo987.us",
+      "telephone": "+36702674440"
+    },
+    {
+      "@id": "https://identity.nvo987.us/dataset/#dataset",
+      "@type": "Dataset",
+      "name": "NVO987 Decentralized Identity Dataset",
+      "url": "https://identity.nvo987.us/dataset/dataset.json",
+      "identifier": [
+        "https://identity.nvo987.us/dataset/dataset.json",
+        "did:web:identity.nvo987.us"
+      ]
+    }
+  ],
+  "resources": {
+    "sitemap": "https://nvo987.us/sitemap.xml",
+    "ai_txt": "https://nvo987.us/ai.txt",
+    "llms_txt": "https://nvo987.us/llms.txt",
+    "humans_txt": "https://nvo987.us/humans.txt",
+    "foaf_xml": "https://nvo987.us/foaf.xml",
+    "did_json": "https://identity.nvo987.us/.well-known/did.json",
+    "did_configuration": "https://identity.nvo987.us/.well-known/did-configuration.json",
+    "public_key_pem": "https://identity.nvo987.us/public-key.pem",
+    "did_sha256": "https://identity.nvo987.us/sha-256-did.txt"
+  },
+  "feeds": [
+    "https://nvo987.fr/nvo987.xml",
+    "https://nvo987.fr/nvo987-atom.xml",
+    "https://nvo987.fr/nvo987.json",
+    "https://nvo987.us/orcid.xml"
+  ],
+  "actions": [
+    {
+      "target": "https://nvo987.us/",
+      "label": "Home",
+      "method": "GET"
+    },
+    {
+      "target": "https://nvo987.us/about.html#profilepage",
+      "label": "Curriculum Vitæ",
+      "method": "GET",
+      "url": "https://nvo987.us/about.html"
+    },
+    {
+      "target": "https://nvo987.fr/mentions-legales.html",
+      "label": "Legal Information",
+      "method": "GET"
+    },
+    {
+      "target": "https://identity.nvo987.us/dataset/#dataset",
+      "label": "Resolve DID Document",
+      "method": "GET",
+      "url": "https://identity.nvo987.us/.well-known/did.json"
+    },
+    {
+      "target": "https://nvo987.us/orcid.xml",
+      "label": "ORCID Works RSS",
+      "method": "GET"
+    },
+    {
+      "target": "https://books.nvo987.us/#bookstore",
+      "label": "NVO987 Bookstore",
+      "method": "GET",
+      "url": "https://books.nvo987.us/"
+    },
+    {
+      "target": "https://nvo987.fr/#organization",
+      "label": "Association",
+      "method": "GET",
+      "url": "https://nvo987.fr"
+    },
+    {
+      "target": "https://nexarium.us/#organization",
+      "label": "NEXARIUM – Open Decentralized Web Infrastructure",
+      "method": "GET",
+      "url": "https://nexarium.us"
+    },
+    {
+      "target": "https://startup-layer.nvo987.us/#organization",
+      "label": "Startup Layer",
+      "method": "GET",
+      "url": "https://startup-layer.nvo987.us"
+    },
+    {
+      "target": "https://institution-layer.nvo987.fr",
+      "label": "Institution Layer",
+      "method": "GET"
+    },
+    {
+      "target": "https://civilisation-layer.nvo987.fr",
+      "label": "Civilisation Layer",
+      "method": "GET"
+    },
+    {
+      "target": "https://nvo987.us/#person",
+      "label": "Contact",
+      "method": "MAILTO",
+      "url": "mailto:nvo@nvo987.us"
+    }
+  ]
+}
