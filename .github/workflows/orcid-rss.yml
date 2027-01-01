@@ -16,8 +16,13 @@ jobs:
 
       - name: Fetch ORCID and build orcid.xml
         run: |
+          ORCID_ID="0009-0007-4628-1871"
+          curl -i -s -H "Accept: application/vnd.orcid+json" \
+            "https://pub.orcid.org/v3.0/${ORCID_ID}/activities" \
+            | head -n 40
+
           curl -sfL -H "Accept: application/vnd.orcid+json" \
-            "https://pub.orcid.org/v3.0/0009-0007-4628-1871/activities" \
+            "https://pub.orcid.org/v3.0/${ORCID_ID}/activities" \
             -o /tmp/orcid-activities.json
 
           python3 - <<'EOF'
@@ -34,7 +39,11 @@ jobs:
           with open("/tmp/orcid-activities.json", "r", encoding="utf-8") as f:
               data = json.load(f)
 
-          summary = data.get("activities-summary") or {}
+          print("TOP_KEYS:", list(data.keys()) if isinstance(data, dict) else type(data).__name__)
+          summary = data.get("activities-summary") or data
+          if isinstance(summary, dict):
+              print("SUMMARY_KEYS:", list(summary.keys()))
+
           items = []
 
           def add_item(kind, title, link, year, code):
@@ -49,48 +58,59 @@ jobs:
                   "    </item>"
               )
 
-          for g in (summary.get("works") or {}).get("group") or []:
-              s = (g.get("work-summary") or [None])[0]
-              if not s:
-                  continue
-              title = (((s.get("title") or {}).get("title") or {}).get("value")) or "Untitled work"
-              year = ((s.get("publication-date") or {}).get("year") or {}).get("value")
-              code = s.get("put-code", "")
-              add_item("Work", title, f"{PROFILE_URL}#work-{code}", year, code)
+          def walk_nodes(node):
+              if isinstance(node, dict):
+                  if "work-summary" in node and isinstance(node["work-summary"], list):
+                      for s in node["work-summary"]:
+                          if not isinstance(s, dict):
+                              continue
+                          title = (
+                              ((s.get("title") or {}).get("title") or {}).get("value")
+                              or s.get("title")
+                              or "Untitled work"
+                          )
+                          year = ((s.get("publication-date") or {}).get("year") or {}).get("value")
+                          code = s.get("put-code", "")
+                          add_item("Work", str(title), f"{PROFILE_URL}#work-{code}", year, code)
+                  for key, label in [
+                      ("employment-summary", "Employment"),
+                      ("education-summary", "Education"),
+                      ("qualification-summary", "Qualification"),
+                      ("invited-position-summary", "Invited position"),
+                      ("distinction-summary", "Distinction"),
+                      ("membership-summary", "Membership"),
+                      ("service-summary", "Service"),
+                  ]:
+                      if key in node and isinstance(node[key], dict):
+                          obj = node[key]
+                          org = ((obj.get("organization") or {}).get("name")) or label
+                          role = obj.get("role-title") or ""
+                          title = f"{role} — {org}" if role else org
+                          year = ((obj.get("start-date") or {}).get("year") or {}).get("value")
+                          code = obj.get("put-code", "")
+                          add_item(label, title, PROFILE_URL, year, code)
+                  if "funding-summary" in node and isinstance(node["funding-summary"], list):
+                      for s in node["funding-summary"]:
+                          if not isinstance(s, dict):
+                              continue
+                          title = (((s.get("title") or {}).get("title") or {}).get("value")) or "Funding"
+                          year = ((s.get("start-date") or {}).get("year") or {}).get("value")
+                          code = s.get("put-code", "")
+                          add_item("Funding", title, PROFILE_URL, year, code)
+                  if "peer-review-summary" in node and isinstance(node["peer-review-summary"], list):
+                      for s in node["peer-review-summary"]:
+                          if not isinstance(s, dict):
+                              continue
+                          code = s.get("put-code", "")
+                          add_item("Peer review", "Peer review activity", PROFILE_URL, None, code)
+                  for v in node.values():
+                      walk_nodes(v)
+              elif isinstance(node, list):
+                  for v in node:
+                      walk_nodes(v)
 
-          aff_map = [
-              ("employments", "employment-summary", "Employment"),
-              ("educations", "education-summary", "Education"),
-              ("qualifications", "qualification-summary", "Qualification"),
-              ("invited-positions", "invited-position-summary", "Invited position"),
-              ("distinctions", "distinction-summary", "Distinction"),
-              ("memberships", "membership-summary", "Membership"),
-              ("services", "service-summary", "Service"),
-          ]
-          for section, key, label in aff_map:
-              for group in (summary.get(section) or {}).get("affiliation-group") or []:
-                  for s in (group.get("summaries") or []):
-                      obj = s.get(key) or {}
-                      org = ((obj.get("organization") or {}).get("name")) or label
-                      role = obj.get("role-title") or ""
-                      title = f"{role} — {org}" if role else org
-                      year = ((obj.get("start-date") or {}).get("year") or {}).get("value")
-                      code = obj.get("put-code", "")
-                      add_item(label, title, PROFILE_URL, year, code)
-
-          for g in (summary.get("fundings") or {}).get("group") or []:
-              s = ((g.get("funding-summary") or [None])[0]) or {}
-              title = (((s.get("title") or {}).get("title") or {}).get("value")) or "Funding"
-              year = ((s.get("start-date") or {}).get("year") or {}).get("value")
-              code = s.get("put-code", "")
-              add_item("Funding", title, PROFILE_URL, year, code)
-
-          for g in (summary.get("peer-reviews") or {}).get("group") or []:
-              groups_inner = g.get("peer-review-group") or []
-              s = ((groups_inner[0].get("peer-review-summary") or [None])[0]) if groups_inner else None
-              if s:
-                  code = s.get("put-code", "")
-                  add_item("Peer review", "Peer review activity", PROFILE_URL, None, code)
+          walk_nodes(summary)
+          print("ITEMS_FOUND:", len(items))
 
           now_rfc2822 = formatdate(datetime.now(timezone.utc).timestamp(), usegmt=True)
           body = "\n".join(items[:50]) if items else ""
@@ -115,6 +135,9 @@ jobs:
 
       - name: Commit and push orcid.xml
         run: |
+          if [ ! -f orcid.xml ]; then
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add orcid.xml
