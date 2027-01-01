@@ -1,8 +1,8 @@
-name: Update ORCID RSS
+name: Weekly ORCID RSS
 
 on:
   schedule:
-    - cron: "0 5 * * *"
+    - cron: "0 6 * * 1"   # Hetente hétfőn 06:00 UTC
   workflow_dispatch:
 
 permissions:
@@ -14,14 +14,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fetch ORCID activities JSON
+      - name: Fetch ORCID activities and generate orcid.xml
         run: |
           curl -sfL -H "Accept: application/vnd.orcid+json" \
             "https://pub.orcid.org/v3.0/0009-0007-4628-1871/activities" \
             -o /tmp/orcid-activities.json
 
-      - name: Generate orcid.xml
-        run: |
           python3 - <<'EOF'
           import hashlib
           import html
@@ -37,12 +35,12 @@ jobs:
           with open("/tmp/orcid-activities.json", "r", encoding="utf-8") as f:
               data = json.load(f)
 
-          activities = data.get("activities-summary") or {}
+          summary = data.get("activities-summary") or {}
           items = []
 
-          def add_item(kind, title, link, year, put_code):
-              guid_raw = f"{kind}:{put_code}:{title}:{year}"
-              guid = hashlib.sha1(guid_raw.encode("utf-8")).hexdigest()[:16]
+          def add_item(kind, title, link, year, code):
+              raw = f"{kind}|{code}|{title}|{year}"
+              guid = hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
               desc = f"{kind}" + (f" ({year})" if year else "")
               items.append(
                   "    <item>\n"
@@ -54,7 +52,7 @@ jobs:
               )
 
           # Works
-          for g in (activities.get("works") or {}).get("group") or []:
+          for g in (summary.get("works") or {}).get("group") or []:
               s = (g.get("work-summary") or [None])[0]
               if not s:
                   continue
@@ -63,18 +61,18 @@ jobs:
               code = s.get("put-code", "")
               add_item("Work", title, f"{PROFILE_URL}#work-{code}", year, code)
 
-          # Employments, Educations, Qualifications, Invited positions, Distinctions, Memberships, Services
-          aff_sections = [
-              ("employment-summary", "Employment"),
-              ("education-summary", "Education"),
-              ("qualification-summary", "Qualification"),
-              ("invited-position-summary", "Invited position"),
-              ("distinction-summary", "Distinction"),
-              ("membership-summary", "Membership"),
-              ("service-summary", "Service"),
+          # Affiliations (employments, educations, etc.)
+          aff_map = [
+              ("employments", "employment-summary", "Employment"),
+              ("educations", "education-summary", "Education"),
+              ("qualifications", "qualification-summary", "Qualification"),
+              ("invited-positions", "invited-position-summary", "Invited position"),
+              ("distinctions", "distinction-summary", "Distinction"),
+              ("memberships", "membership-summary", "Membership"),
+              ("services", "service-summary", "Service"),
           ]
-          for key, label in aff_sections:
-              for group in (activities.get(key.replace("-summary", "s")) or {}).get("affiliation-group") or []:
+          for section, key, label in aff_map:
+              for group in (summary.get(section) or {}).get("affiliation-group") or []:
                   for s in (group.get("summaries") or []):
                       obj = s.get(key) or {}
                       org = ((obj.get("organization") or {}).get("name")) or label
@@ -84,8 +82,8 @@ jobs:
                       code = obj.get("put-code", "")
                       add_item(label, title, PROFILE_URL, year, code)
 
-          # Funding
-          for g in (activities.get("fundings") or {}).get("group") or []:
+          # Fundings
+          for g in (summary.get("fundings") or {}).get("group") or []:
               s = ((g.get("funding-summary") or [None])[0]) or {}
               title = (((s.get("title") or {}).get("title") or {}).get("value")) or "Funding"
               year = ((s.get("start-date") or {}).get("year") or {}).get("value")
@@ -93,17 +91,19 @@ jobs:
               add_item("Funding", title, PROFILE_URL, year, code)
 
           # Peer reviews
-          for g in (activities.get("peer-reviews") or {}).get("group") or []:
-              s = (((g.get("peer-review-group") or [None])[0] or {}).get("peer-review-summary") or [None])[0] or {}
-              code = s.get("put-code", "")
-              add_item("Peer review", "Peer review activity", PROFILE_URL, None, code)
+          for g in (summary.get("peer-reviews") or {}).get("group") or []:
+              groups_inner = g.get("peer-review-group") or []
+              s = ((groups_inner[0].get("peer-review-summary") or [None])[0]) if groups_inner else None
+              if s:
+                  code = s.get("put-code", "")
+                  add_item("Peer review", "Peer review activity", PROFILE_URL, None, code)
 
           if not items:
-              print("No public ORCID activities found; skipping orcid.xml write.")
+              print("No public ORCID activities found; keeping existing orcid.xml.")
               sys.exit(0)
 
           now_rfc2822 = formatdate(datetime.now(timezone.utc).timestamp(), usegmt=True)
-          rss = (
+          xml = (
               '<?xml version="1.0" encoding="UTF-8"?>\n'
               '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
               "  <channel>\n"
@@ -119,7 +119,7 @@ jobs:
           )
 
           with open("orcid.xml", "w", encoding="utf-8") as f:
-              f.write(rss)
+              f.write(xml)
           EOF
 
       - name: Commit if orcid.xml changed
