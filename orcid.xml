@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>ORCID Activities — 0009-0007-4628-1871</title>
+    <link>https://orcid.org/0009-0007-4628-1871</link>
+    <description>Public ORCID activities feed</description>
+    <language>en</language>
+    <lastBuildDate>Fri, 01 Jan 2027 08:06:55 GMT</lastBuildDate>
+    <atom:link href="https://nvo987.us/orcid.xml" rel="self" type="application/rss+xml" />
+  </channel>
+</rss>
