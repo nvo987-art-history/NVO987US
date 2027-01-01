@@ -2,7 +2,7 @@ name: Weekly ORCID RSS
 
 on:
   schedule:
-    - cron: "0 6 * * 1"   # Hetente hétfőn 06:00 UTC
+    - cron: "0 6 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fetch ORCID activities and generate orcid.xml
+      - name: Fetch ORCID and build orcid.xml
         run: |
           curl -sfL -H "Accept: application/vnd.orcid+json" \
             "https://pub.orcid.org/v3.0/0009-0007-4628-1871/activities" \
@@ -24,7 +24,6 @@ jobs:
           import hashlib
           import html
           import json
-          import sys
           from datetime import datetime, timezone
           from email.utils import formatdate
 
@@ -39,8 +38,7 @@ jobs:
           items = []
 
           def add_item(kind, title, link, year, code):
-              raw = f"{kind}|{code}|{title}|{year}"
-              guid = hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
+              guid = hashlib.sha1(f"{kind}|{code}|{title}|{year}".encode("utf-8")).hexdigest()[:16]
               desc = f"{kind}" + (f" ({year})" if year else "")
               items.append(
                   "    <item>\n"
@@ -51,7 +49,6 @@ jobs:
                   "    </item>"
               )
 
-          # Works
           for g in (summary.get("works") or {}).get("group") or []:
               s = (g.get("work-summary") or [None])[0]
               if not s:
@@ -61,7 +58,6 @@ jobs:
               code = s.get("put-code", "")
               add_item("Work", title, f"{PROFILE_URL}#work-{code}", year, code)
 
-          # Affiliations (employments, educations, etc.)
           aff_map = [
               ("employments", "employment-summary", "Employment"),
               ("educations", "education-summary", "Education"),
@@ -82,7 +78,6 @@ jobs:
                       code = obj.get("put-code", "")
                       add_item(label, title, PROFILE_URL, year, code)
 
-          # Fundings
           for g in (summary.get("fundings") or {}).get("group") or []:
               s = ((g.get("funding-summary") or [None])[0]) or {}
               title = (((s.get("title") or {}).get("title") or {}).get("value")) or "Funding"
@@ -90,7 +85,6 @@ jobs:
               code = s.get("put-code", "")
               add_item("Funding", title, PROFILE_URL, year, code)
 
-          # Peer reviews
           for g in (summary.get("peer-reviews") or {}).get("group") or []:
               groups_inner = g.get("peer-review-group") or []
               s = ((groups_inner[0].get("peer-review-summary") or [None])[0]) if groups_inner else None
@@ -98,11 +92,8 @@ jobs:
                   code = s.get("put-code", "")
                   add_item("Peer review", "Peer review activity", PROFILE_URL, None, code)
 
-          if not items:
-              print("No public ORCID activities found; keeping existing orcid.xml.")
-              sys.exit(0)
-
           now_rfc2822 = formatdate(datetime.now(timezone.utc).timestamp(), usegmt=True)
+          body = "\n".join(items[:50]) if items else ""
           xml = (
               '<?xml version="1.0" encoding="UTF-8"?>\n'
               '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
@@ -113,8 +104,8 @@ jobs:
               "    <language>en</language>\n"
               f"    <lastBuildDate>{now_rfc2822}</lastBuildDate>\n"
               f'    <atom:link href="{FEED_URL}" rel="self" type="application/rss+xml" />\n'
-              + "\n".join(items[:50])
-              + "\n  </channel>\n"
+              + (body + "\n" if body else "")
+              + "  </channel>\n"
               "</rss>\n"
           )
 
@@ -122,7 +113,7 @@ jobs:
               f.write(xml)
           EOF
 
-      - name: Commit if orcid.xml changed
+      - name: Commit and push orcid.xml
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
