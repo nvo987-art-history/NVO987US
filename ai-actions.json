@@ -163,7 +163,7 @@
       "url": "https://startup-layer.nvo987.us"
     },
     {
-      "target": "https://institution-layer.nvo987.fr",
+      "target": "https://institution-layer.nvo987.fr/",
       "label": "Institution Layer",
       "method": "GET"
     },
