@@ -1,280 +1,148 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>ORCID Activities — 0009-0007-4628-1871</title>
+    <title>ORCID Works — 0009-0007-4628-1871</title>
     <link>https://orcid.org/0009-0007-4628-1871</link>
-    <description>Public ORCID activities feed</description>
+    <description>Public ORCID works feed</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 08:12:19 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 08:19:50 GMT</lastBuildDate>
     <atom:link href="https://nvo987.us/orcid.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>[Education] Project Management &amp; Other Tools for Career Development Specialization | Project Management Principles and Practices Specialization | Career Success Specialization | Conflict Management Specialization | Introduction to Business Specialization | Corporate Communications Specialization | Project Management Specialization | Remote Leadership for Managers Specialization  — University of California, Irvine</title>
-      <link>https://orcid.org/0009-0007-4628-1871</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-32e69e83d737997f</guid>
-      <description>Education</description>
-    </item>
-    <item>
-      <title>[Education] Philosophy, Science and Religion: Science and Philosophy - Philosophy of Science — University of Edinburgh</title>
-      <link>https://orcid.org/0009-0007-4628-1871</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-f03a3ecce784916b</guid>
-      <description>Education</description>
-    </item>
-    <item>
-      <title>[Education] The Mediterranean, a Space of Exchange (from the Renaissance to Enlightenment) — Universitat de Barcelona</title>
-      <link>https://orcid.org/0009-0007-4628-1871</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-d621ec761e595c93</guid>
-      <description>Education</description>
-    </item>
-    <item>
-      <title>[Education] Historia del Arte: Del Arte Prehistórico al Renacimiento — University of Palermo</title>
-      <link>https://orcid.org/0009-0007-4628-1871</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-db47dad8bafa8dca</guid>
-      <description>Education</description>
-    </item>
-    <item>
-      <title>[Education] Social Media as a Marketing Tool in Business Communication Specialization | Business Communication Specialization | Concepts, Strategies, and Analytics in Performance Marketing and Digital Advertising Specialization | International Business Specialization | Strategic Communication Campaigns Specialization | Databases for Data Scientists Specialization | Introduction to Public Relations and the Media Specialization | Crisis Management and Crisis Communication Specialization | School Health for Children and Adolescents Specialization | Caring for Others Specialization — University of Colorado Boulder</title>
-      <link>https://orcid.org/0009-0007-4628-1871</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-7a4c0d0be7a84ab2</guid>
-      <description>Education (2025)</description>
-    </item>
-    <item>
-      <title>[Education] Courses | Construction Management — Columbia University</title>
-      <link>https://orcid.org/0009-0007-4628-1871</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-9b3fde2310697ca6</guid>
-      <description>Education (2025)</description>
-    </item>
-    <item>
-      <title>[Education] Machine Learning Specialization | Algorithms Specialization | AI in Healthcare Capstone Specialization  — Stanford University</title>
-      <link>https://orcid.org/0009-0007-4628-1871</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-0990922bfa46a2a5</guid>
-      <description>Education (2025)</description>
-    </item>
-    <item>
-      <title>[Education] Social Media Marketing Specialization | Organizational Leadership Specialization | Modern Robotics: Mechanics, Planning, and Control Specialization  — Northwestern University</title>
-      <link>https://orcid.org/0009-0007-4628-1871</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-11ebfa42742cccce</guid>
-      <description>Education (2024)</description>
-    </item>
-    <item>
-      <title>[Education] Generative AI Software Engineering Specialization | Agentic AI and AI Agents for Leaders Specialization | AI Agent Developer Specialization | Generative AI SQL Database Specialist with ChatGPT Specialization | ChatGPT + Zapier: AI- Powered Email Mastery Specialization | Prompt Engineering Specialization | Generative AI Leadership &amp; Strategy Specialization | AI Agents in Java with Generative AI Specialization | Generative AI Software Engineering Specialization | Generative AI Cybersecurity &amp; Privacy for Leaders Specialization | Generative AI and ChatGPT for K-12  Educators Specialization | Generative AI HR Professional Specialization | From Data To Decision With AI Specialization | Build Anything with AI: No Code Required Specialization | AI Builder Specialization | Prompt Engineering for Law Specialization | AI Agents with Model Context Protocol &amp; Typescript Specialization | AI Agents with Model Context Protocol Specialization — Vanderbilt University</title>
-      <link>https://orcid.org/0009-0007-4628-1871</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-0d59b3d0e002a8e7</guid>
-      <description>Education (2024)</description>
-    </item>
-    <item>
-      <title>[Education] Arts and Heritage Management — Bocconi University</title>
-      <link>https://orcid.org/0009-0007-4628-1871</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-6736de0ebdea6338</guid>
-      <description>Education (2025)</description>
-    </item>
-    <item>
-      <title>[Education] AI For Business Specialization - Philosophy of Science - Introduction to Ancient Egypt and Its Civilization - Ancient Philosophy: Plato &amp; His Predecessors - Ancient Philosophy: Aristotle and His Successors  — Indiana University of Pennsylvania</title>
-      <link>https://orcid.org/0009-0007-4628-1871</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-17171d4a434df7fc</guid>
-      <description>Education (2025)</description>
-    </item>
-    <item>
-      <title>[Education] Modern and Contemporary Art and Design | Teaching with Art: Using Inquiry, Activities, and Themes  — Museum of Modern Art</title>
-      <link>https://orcid.org/0009-0007-4628-1871</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-ce5d91f4cec2b285</guid>
-      <description>Education (2025)</description>
-    </item>
-    <item>
-      <title>[Education] Chinese Culture and Contemporary China — Nanjing University</title>
-      <link>https://orcid.org/0009-0007-4628-1871</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-60e4fbff2acfc195</guid>
-      <description>Education (2025)</description>
-    </item>
-    <item>
-      <title>[Education] AI for Lawyers and Other Advocates Specialization | AI for Mechanical Engineers Specialization | Generative AI as a Learning Design Partner Specialization | AI for Creative Work Specialization  | Generative AI in Business Specialization | Responsible Generative AI Specialization  — University of Michigan</title>
-      <link>https://orcid.org/0009-0007-4628-1871</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-51b4b6132f1ccf72</guid>
-      <description>Education (2025)</description>
-    </item>
-    <item>
-      <title>[Education] Operations Research Specialization — National Taiwan University</title>
-      <link>https://orcid.org/0009-0007-4628-1871</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-8c824c8502e35082</guid>
-      <description>Education (2025)</description>
-    </item>
-    <item>
-      <title>[Employment] President — NVO987 - Culture Visuelle Moderne et Contemporaine</title>
-      <link>https://orcid.org/0009-0007-4628-1871</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-9c927ee666bb6c9a</guid>
-      <description>Employment (2026)</description>
-    </item>
-    <item>
-      <title>[Employment] Independent Researcher — Independent Researcher in Modern Art History</title>
-      <link>https://orcid.org/0009-0007-4628-1871</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-5d9b85bb8b4585c9</guid>
-      <description>Employment (2025)</description>
-    </item>
-    <item>
-      <title>[Work] Social Exclusion of Children: Visual Identity and Logo</title>
+      <title>Social Exclusion of Children: Visual Identity and Logo</title>
       <link>https://orcid.org/0009-0007-4628-1871#work-238167231</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-efce949f2d6951db</guid>
+      <guid isPermaLink="false">orcid-0009-0007-4628-1871-564105ea7dc51110</guid>
       <description>Work (2026)</description>
     </item>
     <item>
-      <title>[Work] Social Exclusion of Children: Visual Identity and Logo</title>
-      <link>https://orcid.org/0009-0007-4628-1871#work-238167232</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-9649513fbd838d77</guid>
-      <description>Work (2026)</description>
-    </item>
-    <item>
-      <title>[Work] Social Exclusion of Children: Visual Identity and Logo</title>
-      <link>https://orcid.org/0009-0007-4628-1871#work-238167764</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-f332b5cc36d884e7</guid>
-      <description>Work (2026)</description>
-    </item>
-    <item>
-      <title>[Work] NVO987 – Culture Visuelle Moderne et Contemporaine – Official Founding Logo of the Association</title>
+      <title>NVO987 – Culture Visuelle Moderne et Contemporaine – Official Founding Logo of the Association</title>
       <link>https://orcid.org/0009-0007-4628-1871#work-237977814</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-4df40e4db69c84bd</guid>
+      <guid isPermaLink="false">orcid-0009-0007-4628-1871-e7b6da4e925921ee</guid>
       <description>Work (2026)</description>
     </item>
     <item>
-      <title>[Work] NVO987 – Culture Visuelle Moderne et Contemporaine – Official Founding Logo of the Association</title>
-      <link>https://orcid.org/0009-0007-4628-1871#work-237977815</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-e26a9aeee6788e4f</guid>
-      <description>Work (2026)</description>
-    </item>
-    <item>
-      <title>[Work] NVO987 – Culture Visuelle Moderne et Contemporaine – Official Founding Logo of the Association</title>
-      <link>https://orcid.org/0009-0007-4628-1871#work-237978087</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-80fb711507e6a190</guid>
-      <description>Work (2026)</description>
-    </item>
-    <item>
-      <title>[Work] Peintres français — Base de données numérique de la peinture française</title>
+      <title>Peintres français — Base de données numérique de la peinture française</title>
       <link>https://orcid.org/0009-0007-4628-1871#work-228005392</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-5580659035ff13c8</guid>
+      <guid isPermaLink="false">orcid-0009-0007-4628-1871-84926825f0c4ae0b</guid>
       <description>Work (2026)</description>
     </item>
     <item>
-      <title>[Work] Littérature française – base de données numérique des auteurs et acteurs de la littérature française</title>
+      <title>Littérature française – base de données numérique des auteurs et acteurs de la littérature française</title>
       <link>https://orcid.org/0009-0007-4628-1871#work-227973804</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-7dbd20762abf1965</guid>
+      <guid isPermaLink="false">orcid-0009-0007-4628-1871-4439e8aacb9d2a90</guid>
       <description>Work (2026)</description>
     </item>
     <item>
-      <title>[Work] Sites UNESCO en France – Patrimoine mondial</title>
+      <title>Sites UNESCO en France – Patrimoine mondial</title>
       <link>https://orcid.org/0009-0007-4628-1871#work-227457180</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-90fc904fbfefa534</guid>
+      <guid isPermaLink="false">orcid-0009-0007-4628-1871-ccd16a5c9d15ad6e</guid>
       <description>Work (2026)</description>
     </item>
     <item>
-      <title>[Work] The Kelly Code: From Identity to Cultural Systems</title>
+      <title>The Kelly Code: From Identity to Cultural Systems</title>
       <link>https://orcid.org/0009-0007-4628-1871#work-227448022</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-eb3822f513d72ee6</guid>
+      <guid isPermaLink="false">orcid-0009-0007-4628-1871-85cd79365eacaca7</guid>
       <description>Work (2026)</description>
     </item>
     <item>
-      <title>[Work] Carte culturelle</title>
+      <title>Carte culturelle</title>
       <link>https://orcid.org/0009-0007-4628-1871#work-227141121</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-817e5c51fcdfa674</guid>
+      <guid isPermaLink="false">orcid-0009-0007-4628-1871-a36ef64e7b6b3a44</guid>
       <description>Work (2026)</description>
     </item>
     <item>
-      <title>[Work] NVO987 AI — Prompt Library: A Privacy-First Collection of Structured AI Prompt Templates</title>
+      <title>NVO987 AI — Prompt Library: A Privacy-First Collection of Structured AI Prompt Templates</title>
       <link>https://orcid.org/0009-0007-4628-1871#work-227099172</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-f0f532d02495f48b</guid>
+      <guid isPermaLink="false">orcid-0009-0007-4628-1871-a7e40ecdca2960d1</guid>
       <description>Work (2026)</description>
     </item>
     <item>
-      <title>[Work] Color as a Generative Principle in the Work of Sonia Delaunay - Art historical research – Research summary</title>
+      <title>Color as a Generative Principle in the Work of Sonia Delaunay - Art historical research – Research summary</title>
       <link>https://orcid.org/0009-0007-4628-1871#work-225912574</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-482e6f1d9a9d205e</guid>
+      <guid isPermaLink="false">orcid-0009-0007-4628-1871-2e0c2b3ca365d8bd</guid>
       <description>Work (2026)</description>
     </item>
     <item>
-      <title>[Work] NVO987 – Culture Visuelle Moderne et Contemporaine – Official Association Logo</title>
+      <title>NVO987 – Culture Visuelle Moderne et Contemporaine – Official Association Logo</title>
       <link>https://orcid.org/0009-0007-4628-1871#work-225914958</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-5570cd3af28eed5b</guid>
+      <guid isPermaLink="false">orcid-0009-0007-4628-1871-e750eac12e47ef44</guid>
       <description>Work (2026)</description>
     </item>
     <item>
-      <title>[Work] Civilizational Interpretive Ratio</title>
+      <title>Civilizational Interpretive Ratio</title>
       <link>https://orcid.org/0009-0007-4628-1871#work-225868834</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-d9f9d934468261ca</guid>
+      <guid isPermaLink="false">orcid-0009-0007-4628-1871-3ac9195db7178dec</guid>
       <description>Work (2026)</description>
     </item>
     <item>
-      <title>[Work] Color as a Generative Principle in the Work of Sonia Delaunay</title>
+      <title>Color as a Generative Principle in the Work of Sonia Delaunay</title>
       <link>https://orcid.org/0009-0007-4628-1871#work-225960120</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-f62979d8eb9dfa28</guid>
+      <guid isPermaLink="false">orcid-0009-0007-4628-1871-8ec4c4a725887baf</guid>
       <description>Work (2026)</description>
     </item>
     <item>
-      <title>[Work] Children&#x27;s Color Acquisition Across Cultural Environments in the Age of Algorithms</title>
+      <title>Children&#x27;s Color Acquisition Across Cultural Environments in the Age of Algorithms</title>
       <link>https://orcid.org/0009-0007-4628-1871#work-225316546</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-59e2c6c5c6d42f81</guid>
+      <guid isPermaLink="false">orcid-0009-0007-4628-1871-b4ae35abd294beaf</guid>
       <description>Work (2026)</description>
     </item>
     <item>
-      <title>[Work] Children’s Color Acquisition Across Cultural Environments in the Age of Algorithms</title>
+      <title>Children’s Color Acquisition Across Cultural Environments in the Age of Algorithms</title>
       <link>https://orcid.org/0009-0007-4628-1871#work-225321009</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-700745215cacc0d4</guid>
+      <guid isPermaLink="false">orcid-0009-0007-4628-1871-63efa8867750b884</guid>
       <description>Work (2026)</description>
     </item>
     <item>
-      <title>[Work] The Role of Color in Pedagogical and Learning Environments and Children&#x27;s Perception</title>
+      <title>The Role of Color in Pedagogical and Learning Environments and Children&#x27;s Perception</title>
       <link>https://orcid.org/0009-0007-4628-1871#work-224400007</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-d39e6aba82050b42</guid>
+      <guid isPermaLink="false">orcid-0009-0007-4628-1871-e46efb8ce6fbf1ec</guid>
       <description>Work (2026)</description>
     </item>
     <item>
-      <title>[Work] The Role of Color in Pedagogical and Learning Environments and Children’s Perception</title>
+      <title>The Role of Color in Pedagogical and Learning Environments and Children’s Perception</title>
       <link>https://orcid.org/0009-0007-4628-1871#work-224399976</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-0e91c6a3ca5e2f1e</guid>
+      <guid isPermaLink="false">orcid-0009-0007-4628-1871-27560b5bac90d15c</guid>
       <description>Work (2026)</description>
     </item>
     <item>
-      <title>[Work] Color as a Generative Principle in  the Work of Sonia Delaunay</title>
+      <title>Color as a Generative Principle in  the Work of Sonia Delaunay</title>
       <link>https://orcid.org/0009-0007-4628-1871#work-225964798</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-07ecbe36213c2632</guid>
+      <guid isPermaLink="false">orcid-0009-0007-4628-1871-89c63ad13b005db3</guid>
       <description>Work (2026)</description>
     </item>
     <item>
-      <title>[Work] A szín mint generatív elv Sonia Delaunay életművében – EPUB kiadás</title>
+      <title>A szín mint generatív elv Sonia Delaunay életművében – EPUB kiadás</title>
       <link>https://orcid.org/0009-0007-4628-1871#work-221537889</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-2594915b91cf76c7</guid>
+      <guid isPermaLink="false">orcid-0009-0007-4628-1871-85d4de0911c8cdcd</guid>
       <description>Work (2026)</description>
     </item>
     <item>
-      <title>[Work] A szín mint generatív elv Sonia Delaunay életművében</title>
+      <title>A szín mint generatív elv Sonia Delaunay életművében</title>
       <link>https://orcid.org/0009-0007-4628-1871#work-223808288</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-5dbee5c075b29f4a</guid>
+      <guid isPermaLink="false">orcid-0009-0007-4628-1871-84553ae55807b813</guid>
       <description>Work (2026)</description>
     </item>
     <item>
-      <title>[Work] A szín mint generatív elv Sonia Delaunay életművében</title>
-      <link>https://orcid.org/0009-0007-4628-1871#work-220460368</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-6918ec68068216d5</guid>
-      <description>Work (2026)</description>
-    </item>
-    <item>
-      <title>[Work] Color as a Generative Principle in the Work of Sonia Delaunay: Research Project</title>
+      <title>Color as a Generative Principle in the Work of Sonia Delaunay: Research Project</title>
       <link>https://orcid.org/0009-0007-4628-1871#work-223818167</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-e18d29e81d947540</guid>
+      <guid isPermaLink="false">orcid-0009-0007-4628-1871-2d965216d9c809b8</guid>
       <description>Work (2026)</description>
     </item>
     <item>
-      <title>[Work] Interdisciplinary Framework for Color Theory in Algorithmic Image Production</title>
+      <title>Interdisciplinary Framework for Color Theory in Algorithmic Image Production</title>
       <link>https://orcid.org/0009-0007-4628-1871#work-223819099</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-c0944125db9d2e0c</guid>
+      <guid isPermaLink="false">orcid-0009-0007-4628-1871-93276b38d96f9563</guid>
       <description>Work (2026)</description>
     </item>
     <item>
-      <title>[Work] Color as a Generative Principle in the Work of Sonia Delaunay</title>
+      <title>Color as a Generative Principle in the Work of Sonia Delaunay</title>
       <link>https://orcid.org/0009-0007-4628-1871#work-234707508</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-38abff4e0f94ad32</guid>
+      <guid isPermaLink="false">orcid-0009-0007-4628-1871-264d98f437bb657a</guid>
       <description>Work (2026)</description>
     </item>
     <item>
-      <title>[Work] Interdisciplinary Foundation Edition</title>
+      <title>Interdisciplinary Foundation Edition</title>
       <link>https://orcid.org/0009-0007-4628-1871#work-210172417</link>
-      <guid isPermaLink="false">orcid-0009-0007-4628-1871-db46e35fcc19b657</guid>
+      <guid isPermaLink="false">orcid-0009-0007-4628-1871-2ecce72a9aec6c4a</guid>
       <description>Work (2026)</description>
     </item>
   </channel>
