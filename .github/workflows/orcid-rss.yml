@@ -1,1 +1,32 @@
+name: Update ORCID RSS
 
+on:
+  schedule:
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-rss:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch ORCID activities JSON
+        run: |
+          curl -sfL -H "Accept: application/vnd.orcid+json" \
+            "https://pub.orcid.org/v3.0/0009-0007-4628-1871/activities" \
+            -o /tmp/orcid-activities.json
+
+      - name: Generate orcid.xml
+        run: python3 scripts/build_orcid_rss.py
+
+      - name: Commit if orcid.xml changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add orcid.xml
+          git diff --cached --quiet || git commit -m "chore: update orcid.xml"
+          git push
