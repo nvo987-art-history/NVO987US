@@ -1,0 +1,92 @@
+name: Update ORCID RSS
+
+on:
+  schedule:
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-rss:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch ORCID activities JSON
+        run: |
+          curl -sfL -H "Accept: application/vnd.orcid+json" \
+            "https://pub.orcid.org/v3.0/0009-0007-4628-1871/activities" \
+            -o /tmp/orcid-activities.json
+
+      - name: Generate orcid.xml (RSS 2.0)
+        run: |
+          python3 - <<'EOF'
+          import json
+          import html
+          from email.utils import formatdate
+          from datetime import datetime, timezone
+
+          with open("/tmp/orcid-activities.json", "r", encoding="utf-8") as f:
+              data = json.load(f)
+
+          orcid_id = "0009-0007-4628-1871"
+          profile_url = f"https://orcid.org/{orcid_id}"
+          feed_url = "https://nvo987.us/orcid.xml"
+          now_rfc2822 = formatdate(datetime.now(timezone.utc).timestamp(), usegmt=True)
+
+          groups = (
+              data.get("activities-summary", {})
+              .get("works", {})
+              .get("group", [])
+              or []
+          )
+
+          items = []
+          for g in groups[:20]:
+              summaries = g.get("work-summary") or []
+              if not summaries:
+                  continue
+              s = summaries[0]
+              title = (
+                  ((s.get("title") or {}).get("title") or {}).get("value")
+                  or "ORCID activity"
+              )
+              put_code = s.get("put-code", "")
+              year = ((s.get("publication-date") or {}).get("year") or {}).get("value")
+              link = f"{profile_url}#work-{put_code}" if put_code else profile_url
+              desc = f"Year: {year}" if year else "ORCID work entry"
+
+              items.append(f"""    <item>
+      <title>{html.escape(str(title))}</title>
+      <link>{html.escape(link)}</link>
+      <guid isPermaLink="false">orcid-{orcid_id}-work-{html.escape(str(put_code))}</guid>
+      <description>{html.escape(desc)}</description>
+    </item>""")
+
+          rss = f"""<?xml version="1.0" encoding="UTF-8"?>
+          <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+            <channel>
+              <title>ORCID Activities — {orcid_id}</title>
+              <link>{profile_url}</link>
+              <description>Public ORCID works feed</description>
+              <language>en</language>
+              <lastBuildDate>{now_rfc2822}</lastBuildDate>
+              <atom:link href="{feed_url}" rel="self" type="application/rss+xml" />
+          {chr(10).join(items)}
+            </channel>
+          </rss>
+          """
+
+          with open("orcid.xml", "w", encoding="utf-8") as f:
+              f.write(rss.strip() + "\n")
+          EOF
+
+      - name: Commit if orcid.xml changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add orcid.xml
+          git diff --cached --quiet || git commit -m "chore: update orcid.xml"
+          git push
